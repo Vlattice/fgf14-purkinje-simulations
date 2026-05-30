@@ -136,8 +136,8 @@ Contributions, replication attempts, and extensions are welcome.
 
 ## Citation
 
-If this code is useful in your work, please cite the Zenodo DOI
-https://zenodo.org/records/20431334.
+If this code is useful in your work, please cite the Zenodo DOI 10.5281/zenodo.20431333 (all versions) or: 
+https://zenodo.org/records/20434132.
 
 ## License
 
