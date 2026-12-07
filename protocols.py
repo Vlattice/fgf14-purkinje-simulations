@@ -65,7 +65,7 @@ def population_genetic_haploinsufficiency(
         params = PurkinjeParameters(fgf14=f)
         result = simulate(params, duration_ms=duration_ms, transient_ms=200.0)
         firing_rates[i] = result.firing_rate_hz
-        quiescent[i] = result.is_quiescent
+        quiescent[i] = result.is_quiescent()
 
     return {
         "fgf14_levels": fgf14_levels,
@@ -125,7 +125,7 @@ def population_epigenetic_graded(
         params = PurkinjeParameters(fgf14=f)
         result = simulate(params, duration_ms=duration_ms, transient_ms=200.0)
         firing_rates[i] = result.firing_rate_hz
-        quiescent[i] = result.is_quiescent
+        quiescent[i] = result.is_quiescent()
 
     return {
         "fgf14_levels": fgf14_levels,
