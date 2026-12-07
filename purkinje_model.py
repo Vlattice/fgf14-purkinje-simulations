@@ -93,19 +93,32 @@ class SimulationResult:
     spike_times: np.ndarray = field(default_factory=lambda: np.array([]))
     parameters: Optional[PurkinjeParameters] = None
 
-    @property
-    def firing_rate_hz(self) -> float:
-        """Mean firing rate in Hz, computed over the simulation window."""
-        if len(self.t) < 2 or len(self.spike_times) < 1:
-            return 0.0
-        duration_s = (self.t[-1] - self.t[0]) / 1000.0
-        if duration_s <= 0:
-            return 0.0
-        return len(self.spike_times) / duration_s
+    # Transient discarded from the spike count, in ms. Must match the
+    # transient_ms passed to simulate(), or firing rates will be biased.
+    transient_ms: float = 0.0
 
     @property
+    def firing_rate_hz(self) -> float:
+        """Mean firing rate in Hz over the analysed window.
+
+        spike_times excludes the initial transient, so the denominator
+        must exclude it too. Dividing by the full window length (the
+        previous behaviour) underestimated every rate by
+        transient_ms / duration.
+        """
+        if len(self.t) < 2 or len(self.spike_times) < 1:
+            return 0.0
+        window_ms = (self.t[-1] - self.t[0]) - self.transient_ms
+        if window_ms <= 0:
+            return 0.0
+        return len(self.spike_times) / (window_ms / 1000.0)
+
     def is_quiescent(self, min_spikes: int = 2) -> bool:
-        """True if the cell fired fewer than min_spikes spikes."""
+        """True if the cell fired fewer than min_spikes spikes.
+
+        A plain method, not a property: a property getter receives only
+        self, so min_spikes was silently stuck at its default.
+        """
         return len(self.spike_times) < min_spikes
 
 
@@ -181,6 +194,7 @@ def simulate(
         u=u,
         spike_times=spike_times_filtered,
         parameters=params,
+        transient_ms=transient_ms,
     )
 
 
@@ -217,7 +231,7 @@ def fgf14_sweep(
             transient_ms=transient_ms,
         )
         firing_rates[i] = result.firing_rate_hz
-        quiescent[i] = result.is_quiescent
+        quiescent[i] = result.is_quiescent()
 
     return {
         "fgf14": fgf14_values,

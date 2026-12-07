@@ -35,25 +35,6 @@ qualitative effect predicted by the hypothesis, and provides the
 parameterization of FGF14 modulation that can be carried over to the
 full model.
 
-## Key result
-
-At the same population-mean FGF14 loss, discrete (genetic
-haploinsufficiency) and graded (epigenetic silencing) produce
-distinguishable population-level firing statistics:
-
-- **Discrete loss** (mean FGF14 = 0.5, SD ≈ 0.02): tight firing rate
-  distribution (SD ≈ 0.9 Hz), 0% quiescent cells.
-- **Graded loss** (mean FGF14 = 0.5, SD ≈ 0.25): broad firing rate
-  distribution (SD ≈ 10 Hz), ~7-9% quiescent cells.
-
-The ratio of standard deviations (~12x) is the central testable
-prediction of the acquired phenocopy hypothesis at the cellular level.
-At the population level, this is in principle measurable by
-multi-electrode array (MEA) recordings of cerebellar slices or in
-vivo unit recordings.
-
-See `figures/figure_02_discrete_vs_graded.png`.
-
 ## Quick start
 
 ```bash
@@ -65,7 +46,6 @@ python tests/test_baseline.py
 
 # Generate figures
 python scripts/figure_01_baseline.py
-python scripts/figure_02_discrete_vs_graded.py
 ```
 
 Figures appear in `figures/`.
@@ -81,8 +61,7 @@ Figures appear in `figures/`.
 │   ├── protocols.py        ← discrete vs graded loss simulation
 │   └── analysis.py         ← spike statistics
 ├── scripts/
-│   ├── figure_01_baseline.py            ← dose-response curve
-│   └── figure_02_discrete_vs_graded.py  ← central prediction
+│   └── figure_01_baseline.py  ← dose-response curve
 ├── tests/
 │   └── test_baseline.py
 ├── figures/                ← generated outputs
